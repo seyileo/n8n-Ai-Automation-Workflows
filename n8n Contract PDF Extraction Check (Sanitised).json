@@ -1,0 +1,395 @@
+{
+  "name": "Contract PDF Extraction Check (Sanitised)",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Upload a supply agreement",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Contract PDF",
+              "fieldType": "file",
+              "acceptFileTypes": ".pdf, single file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7b40f4ef-8774-42b6-b928-cc811f5a62a1",
+      "name": "Upload Contract",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        96
+      ],
+      "webhookId": "2ca8a459-634c-44da-91b8-f27ecd125adb"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "Contract_PDF",
+        "options": {}
+      },
+      "id": "4e4288b8-8948-49f4-8c69-39eb8d06ec9b",
+      "name": "Read PDF Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const contractText = $input.first().json.text;   // change 'text' if your field is named differently\n\nconst instructions = `You are a contract data extraction assistant. Read the supply agreement text and return ONLY a JSON object with exactly the keys shown below.\n\nRules:\n- Use null for any term the contract does not state. Never guess.\n- Dates must be YYYY-MM-DD.\n- Money and percentages must be plain numbers (500, not \"GBP 500\"; 2, not \"2%\").\n- payment_days: the number of days within which invoices must normally be paid.\n- discount_days and discount_percent: the early-payment (settlement) discount window and rate. Use 0 for both if there is no discount.\n- rebate_threshold and rebate_percent: the volume rebate trigger (annual purchases) and rate. Use 0 for both if there is no rebate.\n- rebate_claim_days: days after the end of the contract year within which the rebate must be claimed, or null.\n- auto_renew: true if the contract renews automatically unless notice is given. renewal_notice_days: the days of written notice needed to stop that renewal.\n- contract_prices: every part number and unit price in the price schedule, excluding VAT.\n- supplier_legal_name is the registered company name. supplier_trading_name is the name it trades as, or null if none is stated.\n- Do NOT confuse these terms with other numbers in the contract, such as breach-remedy periods, interest rates, liability caps or rebate payment periods.\n- source_clauses: for each term, the clause number or schedule it came from.\n\nReturn this shape:\n{\n  \"contract_number\": \"\",\n  \"supplier_legal_name\": \"\",\n  \"supplier_trading_name\": null,\n  \"start_date\": \"\",\n  \"end_date\": \"\",\n  \"auto_renew\": false,\n  \"renewal_notice_days\": null,\n  \"payment_days\": 0,\n  \"discount_days\": 0,\n  \"discount_percent\": 0,\n  \"rebate_threshold\": 0,\n  \"rebate_percent\": 0,\n  \"rebate_claim_days\": null,\n  \"contract_prices\": [{ \"part_number\": \"\", \"unit_price\": 0 }],\n  \"source_clauses\": { \"term\": \"\", \"payment\": \"\", \"discount\": \"\", \"rebate\": \"\", \"renewal\": \"\", \"prices\": \"\" }\n}`;\n\nconst body = {\n  systemInstruction: { parts: [{ text: instructions }] },\n  contents: [{ role: 'user', parts: [{ text: 'CONTRACT TEXT:\\n\\n' + contractText }] }],\n  generationConfig: { temperature: 0, responseMimeType: 'application/json' }\n};\n\nreturn [{ json: { body, characters_sent: contractText.length } }];"
+      },
+      "id": "796fd93e-88a9-499e-b0a7-3e114ab7b016",
+      "name": "Build Extraction Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {}
+      },
+      "id": "416fb0c7-b18b-4f93-8e04-71aa04800370",
+      "name": "Extract Terms (LLM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        96
+      ],
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const resp = $input.first().json;\n\n// Pull the model's text out (skip any \"thinking\" parts some models add)\nconst parts = resp.candidates?.[0]?.content?.parts || [];\nlet raw = parts.filter(p => !p.thought).map(p => p.text || '').join('').trim();\n\n// Some models wrap JSON in a code fence. \\x60 is a backtick.\nraw = raw.replace(/^[\\x60]{3}(json)?/i, '').replace(/[\\x60]{3}$/, '').trim();\n\nconst errors = [];\nlet t = null;\ntry {\n  t = JSON.parse(raw);\n} catch (e) {\n  errors.push('The model did not return valid JSON');\n}\n\nconst isDate = s => typeof s === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(s) && !isNaN(new Date(s + 'T00:00:00Z'));\nconst isNum = n => typeof n === 'number' && isFinite(n);\n\nif (t) {\n  if (!t.contract_number) errors.push('Missing contract_number');\n  if (!t.supplier_legal_name && !t.supplier_trading_name) errors.push('Missing supplier name');\n  if (!isDate(t.start_date)) errors.push('start_date missing or not YYYY-MM-DD');\n  if (!isDate(t.end_date)) errors.push('end_date missing or not YYYY-MM-DD');\n  if (isDate(t.start_date) && isDate(t.end_date) && t.end_date <= t.start_date) {\n    errors.push('end_date is not after start_date');\n  }\n  if (typeof t.auto_renew !== 'boolean') errors.push('auto_renew must be true or false');\n  if (t.auto_renew === true && !(isNum(t.renewal_notice_days) && t.renewal_notice_days > 0)) {\n    errors.push('auto_renew is true but renewal_notice_days is missing');\n  }\n  if (!(isNum(t.payment_days) && t.payment_days > 0)) errors.push('payment_days missing');\n  for (const k of ['discount_days', 'discount_percent', 'rebate_threshold', 'rebate_percent']) {\n    if (!isNum(t[k]) || t[k] < 0) errors.push(`${k} must be a number (0 if there is none)`);\n  }\n  if (isNum(t.discount_percent) && t.discount_percent > 100) errors.push('discount_percent is over 100');\n  if (isNum(t.rebate_percent) && t.rebate_percent > 100) errors.push('rebate_percent is over 100');\n  if (!Array.isArray(t.contract_prices) || t.contract_prices.length === 0) {\n    errors.push('No contract prices found');\n  } else {\n    for (const p of t.contract_prices) {\n      if (!p.part_number || !isNum(p.unit_price)) {\n        errors.push('A contract price line is missing its part number or price');\n      }\n    }\n  }\n}\n\nreturn [{ json: { valid: errors.length === 0, validation_errors: errors, contract: t, raw_response: raw } }];"
+      },
+      "id": "80d31cb0-42ee-41fa-ac12-44d2d40c65e3",
+      "name": "Parse and Validate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9f87b5aa-2916-42c6-91c1-14763de715e5",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d7927425-94f2-45f2-97b9-0006ad8af253",
+      "name": "Extraction Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1120,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "<__PLACEHOLDER_VALUE__Google Sheet ID__>"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<__PLACEHOLDER_VALUE__Invoice ledger tab name__>"
+        },
+        "options": {}
+      },
+      "id": "35265252-d6f9-4bac-89b8-a99b89ecff05",
+      "name": "Get Invoice Ledger",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ---------- Settings ----------\n// Fixed \"today\" so your answer key always matches. Real use: new Date()\nconst AS_OF = new Date('2026-09-05T00:00:00Z');\nconst PRICE_TOLERANCE_PCT = 1.0;\nconst NOTICE_WARNING_DAYS = 60;\n\nconst DAY_MS = 24 * 60 * 60 * 1000;\nconst fmtDate = d => d.toISOString().slice(0, 10);\nconst round2 = n => Math.round(n * 100) / 100;\n\n// \"Kestrel Marine Supplies Ltd\" and \"Kestrel Marine Supplies\" should be the same supplier\nconst normName = s => String(s || '').toLowerCase()\n  .replace(/\\b(ltd|limited|plc|llp|inc)\\b\\.?/g, '')\n  .replace(/[^a-z0-9]+/g, ' ')\n  .trim();\n\n// ---------- Load data ----------\nconst c = $('Parse and Validate').first().json.contract;\nconst supplierKeys = [c.supplier_trading_name, c.supplier_legal_name].filter(Boolean).map(normName);\nconst supplierLabel = c.supplier_trading_name || c.supplier_legal_name;\n\n// Only this contract's supplier's invoices are checked by this version\nconst invoices = $('Get Invoice Ledger').all()\n  .map(i => i.json)\n  .filter(inv => supplierKeys.includes(normName(inv.supplier_name)));\n\n// ---------- Helpers ----------\nconst findings = [];\nconst addFinding = (scope, reference, type, detail, amount, action) => {\n  findings.push({\n    json: {\n      scope,\n      reference,\n      supplier_name: supplierLabel,\n      finding_type: type,\n      detail,\n      amount_at_stake: amount === null ? '' : round2(amount),\n      suggested_action: action,\n      checked_as_of: fmtDate(AS_OF)\n    }\n  });\n};\n\n// ---------- 1. Invoice-level checks ----------\nlet spend = 0;\n\nfor (const inv of invoices) {\n  const total = Number(inv.total_value);\n  spend += total;\n\n  // (a) Price against the contract price list\n  const line = c.contract_prices.find(p => p.part_number === inv.supplier_part_num);\n  if (line) {\n    const invoicePrice = Number(inv.unit_price);\n    const pctOver = ((invoicePrice - line.unit_price) / line.unit_price) * 100;\n    if (pctOver > PRICE_TOLERANCE_PCT) {\n      addFinding('Invoice', inv.invoice_number, 'Over Contract Price',\n        `Invoiced at ${invoicePrice} vs contract price ${line.unit_price} (+${round2(pctOver)}%) on ${inv.quantity} units`,\n        (invoicePrice - line.unit_price) * Number(inv.quantity),\n        inv.paid_date ? 'Request a credit note from the supplier' : 'Dispute before paying');\n    }\n  }\n\n  // (b) Early-payment discount\n  if (c.discount_percent > 0) {\n    const invoiceDate = new Date(inv.invoice_date + 'T00:00:00Z');\n    const discountValue = total * c.discount_percent / 100;\n    const deadline = new Date(invoiceDate.getTime() + c.discount_days * DAY_MS);\n\n    if (inv.paid_date) {\n      const paidDate = new Date(inv.paid_date + 'T00:00:00Z');\n      const daysToPay = Math.round((paidDate - invoiceDate) / DAY_MS);\n      const amountPaid = Number(inv.amount_paid);\n\n      if (daysToPay <= c.discount_days) {\n        if (amountPaid >= total - 0.005) {\n          addFinding('Invoice', inv.invoice_number, 'Discount Not Taken',\n            `Paid on day ${daysToPay}, inside the ${c.discount_days}-day window, but the full amount was paid`,\n            discountValue, 'Ask the supplier for a credit of the discount');\n        }\n      } else {\n        addFinding('Invoice', inv.invoice_number, 'Discount Missed',\n          `Paid on day ${daysToPay}; the ${c.discount_percent}% discount needed payment within ${c.discount_days} days`,\n          discountValue, 'Pay inside the window on future invoices from this supplier');\n      }\n    } else {\n      const daysLeft = Math.round((deadline - AS_OF) / DAY_MS);\n      if (daysLeft >= 0) {\n        addFinding('Invoice', inv.invoice_number, 'Discount Available',\n          `Pay by ${fmtDate(deadline)} (${daysLeft} days left) to save ${c.discount_percent}%`,\n          discountValue, 'Schedule early payment');\n      } else {\n        addFinding('Invoice', inv.invoice_number, 'Discount Missed',\n          `Unpaid, and the ${c.discount_days}-day discount window closed on ${fmtDate(deadline)}`,\n          discountValue, 'Pay inside the window on future invoices from this supplier');\n      }\n    }\n  }\n}\n\n// ---------- 2. Rebate ----------\n// Simplification: the contract year is taken to end on the contract end date.\n// That is true for the Initial Term of this contract; a full version would\n// work out which contract year each invoice belongs to.\nconst endDate = new Date(c.end_date + 'T00:00:00Z');\nspend = round2(spend);\n\nif (c.rebate_threshold > 0 && c.rebate_percent > 0) {\n  if (spend >= c.rebate_threshold) {\n    let claimText = '';\n    let action = 'Claim the rebate. Suppliers rarely pay these automatically';\n    if (c.rebate_claim_days) {\n      const claimOpens = new Date(endDate.getTime() + DAY_MS);\n      const claimBy = new Date(endDate.getTime() + c.rebate_claim_days * DAY_MS);\n      claimText = `. It can be claimed in writing from ${fmtDate(claimOpens)} and lapses if not claimed by ${fmtDate(claimBy)}`;\n      action = `Diarise a written claim between ${fmtDate(claimOpens)} and ${fmtDate(claimBy)}`;\n    }\n    addFinding('Supplier', c.contract_number, 'Rebate Threshold Reached',\n      `Spend to date of ${spend} has reached the ${c.rebate_threshold} threshold (${c.rebate_percent}% rebate)${claimText}`,\n      spend * c.rebate_percent / 100, action);\n  } else {\n    const gap = round2(c.rebate_threshold - spend);\n    addFinding('Supplier', c.contract_number, 'Rebate Near Miss',\n      `Spend of ${spend} is ${gap} short of the ${c.rebate_threshold} threshold (${c.rebate_percent}% rebate)`,\n      c.rebate_threshold * c.rebate_percent / 100,\n      `Consider consolidating ${gap} more spend with this supplier`);\n  }\n}\n\n// ---------- 3. Auto-renewal notice window ----------\nif (c.auto_renew === true) {\n  const noticeDeadline = new Date(endDate.getTime() - c.renewal_notice_days * DAY_MS);\n  const daysLeft = Math.round((noticeDeadline - AS_OF) / DAY_MS);\n\n  if (daysLeft < 0) {\n    addFinding('Contract', c.contract_number, 'Auto-Renewal Notice Missed',\n      `Notice deadline was ${fmtDate(noticeDeadline)} (${Math.abs(daysLeft)} days ago); the contract renews after ${fmtDate(endDate)}`,\n      null, 'Check the renewal term and any exit rights; diarise the next notice date');\n  } else if (daysLeft <= NOTICE_WARNING_DAYS) {\n    addFinding('Contract', c.contract_number, 'Auto-Renewal Notice Approaching',\n      `Notice deadline is ${fmtDate(noticeDeadline)} (${daysLeft} days left); the contract ends ${fmtDate(endDate)}`,\n      null, 'Decide now: renew, renegotiate or serve notice');\n  }\n}\n\nreturn findings;"
+      },
+      "id": "0d5d96aa-168b-4d6b-a765-250fa773199a",
+      "name": "Check Contract Terms",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "<__PLACEHOLDER_VALUE__Google Sheet ID__>"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<__PLACEHOLDER_VALUE__Findings report tab name__>"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "scope",
+              "displayName": "scope",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "reference",
+              "displayName": "reference",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "supplier_name",
+              "displayName": "supplier_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "finding_type",
+              "displayName": "finding_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "detail",
+              "displayName": "detail",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "amount_at_stake",
+              "displayName": "amount_at_stake",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "suggested_action",
+              "displayName": "suggested_action",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "checked_as_of",
+              "displayName": "checked_as_of",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "46fa3508-d15f-4295-aeeb-f6422fa537bc",
+      "name": "Log Findings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1792,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "47e1a344-9e26-436a-8018-8015736a2f58",
+      "name": "Needs Human Review",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        192
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Upload Contract": {
+      "main": [
+        [
+          {
+            "node": "Read PDF Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read PDF Text": {
+      "main": [
+        [
+          {
+            "node": "Build Extraction Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Extraction Request": {
+      "main": [
+        [
+          {
+            "node": "Extract Terms (LLM)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Terms (LLM)": {
+      "main": [
+        [
+          {
+            "node": "Parse and Validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse and Validate": {
+      "main": [
+        [
+          {
+            "node": "Extraction Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraction Valid?": {
+      "main": [
+        [
+          {
+            "node": "Get Invoice Ledger",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Needs Human Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Invoice Ledger": {
+      "main": [
+        [
+          {
+            "node": "Check Contract Terms",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Contract Terms": {
+      "main": [
+        [
+          {
+            "node": "Log Findings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cdbbbc4d-8130-437d-92ec-29f1fa97c457",
+  "meta": {
+    "instanceId": "87246dded344e19d5e892e160eebc02819e06f01071a12919827e31b9d04352b"
+  },
+  "nodeGroups": [],
+  "id": "azCMzDP4B4T1is66",
+  "tags": []
+}
