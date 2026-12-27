@@ -16,4 +16,13 @@ It validates the extracted data and sends anything incomplete to human review. F
 2. Add your own Google Gemini and Google Sheets credentials.
 3. Set the placeholder sheet ID and tab names for the invoice ledger and the findings report.
 
+## Known issues and fixes
+
+This issue is present in the workflow file as supplied. The fix is a suggestion and has not been applied.
+
+### 1. The "today" date is fixed
+
+- **Issue:** The "Check Contract Terms" step uses a fixed test date of 5 September 2026 instead of the current date. Discount windows and auto-renewal deadlines are therefore worked out from the wrong day.
+- **Fix:** In that step's code, change the `AS_OF` line to `const AS_OF = new Date();`.
+
 [Back to all workflows](../../README.md)

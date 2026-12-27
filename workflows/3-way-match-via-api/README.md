@@ -17,4 +17,33 @@ It flags exceptions where quantities, prices (within a tolerance), suppliers or 
 3. Add your own Google Sheets credential.
 4. Set the sheet ID and tab names.
 
+## Known issues and fixes
+
+These issues are present in the workflow file as supplied. The fixes are suggestions and have not been applied.
+
+### 1. Duplicate invoices pass as "Matched"
+
+- **Issue:** "Compare 3-Way Match" only checks the first invoice it finds for each PO, so a PO that has been billed twice looks fine.
+- **Fix:** Collect every invoice for the PO (use `filter` instead of `find`), compare the total invoiced quantity with the PO quantity, and check the price and supplier on each invoice.
+
+### 2. Missing invoice prices pass as "Matched"
+
+- **Issue:** When an invoice has no unit price, the price comparison never fails, so no exception is raised.
+- **Fix:** Before comparing, check that the price is present and is a number. Flag an exception if it isn't.
+
+### 3. Split deliveries are flagged as exceptions
+
+- **Issue:** Only the first goods receipt for each PO is checked. Receipts of 4 and 6 against an order of 10 are reported as a quantity mismatch.
+- **Fix:** Add up the quantity received across all receipts for the PO before comparing, and check the condition on each receipt.
+
+### 4. The summary steps never run
+
+- **Issue:** "Match Results Summary" and "Append row in sheet1" are not connected to the rest of the workflow. "Match Results Summary" also has no request body set up.
+- **Fix:** Connect "Append row in sheet" to "Match Results Summary", set that step to execute once, and send the total, matched and exception counts in its body. Add an authorisation header if the endpoint needs one.
+
+### 5. The goods receipts request sends no access token
+
+- **Issue:** Unlike the purchase order and invoice requests, "List Goods Receipts" has no `Authorization` header. It will fail if the endpoint requires a login.
+- **Fix:** Add the same `Authorization` and `Accept` headers that "List Invoices" uses.
+
 [Back to all workflows](../../README.md)

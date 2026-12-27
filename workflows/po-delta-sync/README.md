@@ -18,4 +18,23 @@ It logs each change (PO number, status, total, supplier, timestamps) to a change
 4. Set the sheet ID and the tab names. The sheet needs a sync-state tab with `sync_key` and `last_checked_at` columns, plus a change-log tab.
 5. Before the first run, add one row to the sync-state tab with `sync_key` set to `purchase_orders_updated` and `last_checked_at` left blank.
 
+## Known issues and fixes
+
+These issues are present in the workflow file as supplied. The fixes are suggestions and have not been applied.
+
+### 1. Changes can be lost if a run fails
+
+- **Issue:** "Update Sync State" is set to run before the purchase orders are fetched, not after they are logged. If the fetch or the logging then fails, the checkpoint has already moved on and the next run skips those changes.
+- **Fix:** Disconnect "Update Sync State" from "Determine Sync Window" and connect it after "Log PO Changes". Set it to execute once, and change `.item` to `.first()` in its `last_checked_at` expression.
+
+### 2. A purchase order with no supplier stops the run
+
+- **Issue:** "Format Change Log Entries" fails if any purchase order has a blank supplier, so nothing from that run is logged.
+- **Fix:** In that step's code, change `po.supplier.name` to `po.supplier?.name || ''`.
+
+### 3. Large syncs may be incomplete
+
+- **Issue:** "Get Updated Purchase Orders" requests a single page of results. If the API splits long lists into pages, the remaining purchase orders are missed.
+- **Fix:** Turn on the **Pagination** option in that step and set it up to match how your API handles pages.
+
 [Back to all workflows](../../README.md)
