@@ -12,6 +12,10 @@ All workflows are sanitised: credentials, endpoint URLs and sheet IDs have been 
 | [3-Way Match via API](workflows/3-way-match-via-api/) | Pulls POs, invoices and goods receipts from an API, runs a 3-way match, and logs matches and exceptions to Google Sheets. | REST API (OAuth2), Google Sheets |
 | [PO Delta Sync](workflows/po-delta-sync/) | Fetches only the purchase orders changed since the last run, logs them to Google Sheets and updates a sync checkpoint. | REST API (OAuth2), Google Sheets |
 
+## Test data
+
+The [Coupa-Like Mock API](postman/) Postman collection provides sample data for the 3-Way Match via API and PO Delta Sync workflows, so you can try them without a live system.
+
 ## How to use a workflow
 
 1. Open the workflow's folder and download its `.json` file.

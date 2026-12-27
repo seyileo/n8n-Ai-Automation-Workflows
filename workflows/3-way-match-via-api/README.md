@@ -17,6 +17,20 @@ It flags exceptions where quantities, prices (within a tolerance), suppliers or 
 3. Add your own Google Sheets credential.
 4. Set the sheet ID and tab names.
 
+## Test it with the mock API
+
+The [Coupa-Like Mock API](../../postman/) Postman collection has sample data for this workflow. Create a mock server from it, then use these paths after your mock server URL:
+
+| Workflow step | Path |
+| --- | --- |
+| Get Access Token | `/oauth2/token` |
+| List Purchase Orders | `/api/purchase_orders` |
+| List Invoices | `/api/invoices` |
+| List Goods Receipts | `/api/goods_receipts` |
+| Match Results Summary | `/api/match_results` |
+
+With the sample data, expect 10 purchase orders: 3 matched (PO-1001, PO-1005 and PO-1009) and 7 exceptions.
+
 ## Known issues and fixes
 
 These issues are present in the workflow file as supplied. The fixes are suggestions and have not been applied.

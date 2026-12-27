@@ -1,0 +1,989 @@
+{
+  "info": {
+    "_postman_id": "cbb905d0-1a92-460f-b8b1-5f187a9a5d32",
+    "name": "Coupa-Like Mock API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "27200774"
+  },
+  "item": [
+    {
+      "name": "Get Access Token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/post",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 - Mock Token Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/oauth2/token",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "oauth2",
+                "token"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 23 Aug 2026 08:12:18 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"309-TKOOcwcn34EW/cg04gAiXJlSIN0\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "5"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "Server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "CF-RAY",
+              "value": "a2f8a6c71eef63d3-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n     \"access_token\": \"mock-token-4f9a21c8\",\n     \"token_type\": \"bearer\",\n     \"expires_in\": 86399\n   }"
+        }
+      ]
+    },
+    {
+      "name": "Create Purchase Order",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/post",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "201 - Mock PO Response",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/purchase_orders",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 23 Aug 2026 08:25:41 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"309-7oU9du1Ky1jvGk8218G3go0/G4E\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "5"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "Server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "CF-RAY",
+              "value": "a2f8ba5f180add7d-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n     \"id\": 500123,\n     \"status\": \"pending_approval\",\n     \"supplier\": \"Acme Components Ltd\",\n     \"total\": \"1,245.00\",\n     \"currency\": \"GBP\"\n   }"
+        }
+      ]
+    },
+    {
+      "name": "List Purchase Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/get",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "List Purchase Orders",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/purchase_orders",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Mon, 31 Aug 2026 08:59:52 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"114-U+UwrgKDJu1C7PNNYt01nR23RYU\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "5"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a33ad777488e8a25-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\"po_number\":\"PO-1001\",\"supplier\":\"Acme Components Ltd\",\"item_description\":\"M6 steel bolts\",\"quantity\":500,\"unit_price\":0.12,\"total_value\":60.00,\"date_created\":\"2026-08-01\"},\n  {\"po_number\":\"PO-1002\",\"supplier\":\"Bridgeway Fasteners\",\"item_description\":\"Gasket seals\",\"quantity\":200,\"unit_price\":0.85,\"total_value\":170.00,\"date_created\":\"2026-08-02\"},\n  {\"po_number\":\"PO-1003\",\"supplier\":\"Solent Hydraulics\",\"item_description\":\"Hydraulic hose 10m\",\"quantity\":50,\"unit_price\":4.20,\"total_value\":210.00,\"date_created\":\"2026-08-03\"},\n  {\"po_number\":\"PO-1004\",\"supplier\":\"Northgate Electrical\",\"item_description\":\"Cable ties 100pk\",\"quantity\":300,\"unit_price\":1.10,\"total_value\":330.00,\"date_created\":\"2026-08-04\"},\n  {\"po_number\":\"PO-1005\",\"supplier\":\"Kestrel Marine Supplies\",\"item_description\":\"Anchor chain 5m\",\"quantity\":20,\"unit_price\":12.50,\"total_value\":250.00,\"date_created\":\"2026-08-05\"},\n  {\"po_number\":\"PO-1006\",\"supplier\":\"Vantage Tooling Co\",\"item_description\":\"Drill bits set\",\"quantity\":15,\"unit_price\":8.75,\"total_value\":131.25,\"date_created\":\"2026-08-06\"},\n  {\"po_number\":\"PO-1007\",\"supplier\":\"Bridgeway Fasteners\",\"item_description\":\"Wing nuts M8\",\"quantity\":1000,\"unit_price\":0.05,\"total_value\":50.00,\"date_created\":\"2026-08-07\"},\n  {\"po_number\":\"PO-1008\",\"supplier\":\"Solent Hydraulics\",\"item_description\":\"O-ring kit\",\"quantity\":40,\"unit_price\":3.30,\"total_value\":132.00,\"date_created\":\"2026-08-08\"},\n  {\"po_number\":\"PO-1009\",\"supplier\":\"Northgate Electrical\",\"item_description\":\"Junction box IP65\",\"quantity\":25,\"unit_price\":6.60,\"total_value\":165.00,\"date_created\":\"2026-08-09\"},\n  {\"po_number\":\"PO-1010\",\"supplier\":\"Kestrel Marine Supplies\",\"item_description\":\"Deck cleat 150mm\",\"quantity\":60,\"unit_price\":4.75,\"total_value\":285.00,\"date_created\":\"2026-08-10\"}\n]"
+        }
+      ]
+    },
+    {
+      "name": "List Invoices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/get",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "List Invoices",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/invoices",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "invoices"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Mon, 31 Aug 2026 09:02:21 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2cd-HvqSCpb783Vv2SqGYffcsH1i9R0\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "5"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a33adb19d92b76fc-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\"invoice_number\":\"INV-2001\",\"po_number\":\"PO-1001\",\"supplier\":\"Acme Components Ltd\",\"quantity\":500,\"unit_price\":0.12,\"total_value\":60.00,\"invoice_date\":\"2026-08-05\"},\n  {\"invoice_number\":\"INV-2002\",\"po_number\":\"PO-1002\",\"supplier\":\"Bridgeway Fasteners\",\"quantity\":200,\"unit_price\":0.95,\"total_value\":190.00,\"invoice_date\":\"2026-08-06\"},\n  {\"invoice_number\":\"INV-2003\",\"po_number\":\"PO-1003\",\"supplier\":\"Solent Hydraulics\",\"quantity\":50,\"unit_price\":4.20,\"total_value\":210.00,\"invoice_date\":\"2026-08-07\"},\n  {\"invoice_number\":\"INV-2004\",\"po_number\":\"PO-1004\",\"supplier\":\"Northgate Electrical\",\"quantity\":300,\"unit_price\":1.10,\"total_value\":330.00,\"invoice_date\":\"2026-08-08\"},\n  {\"invoice_number\":\"INV-2005\",\"po_number\":\"PO-1005\",\"supplier\":\"Kestrel Marine Supplies\",\"quantity\":20,\"unit_price\":12.50,\"total_value\":250.00,\"invoice_date\":\"2026-08-09\"},\n  {\"invoice_number\":\"INV-2006\",\"po_number\":\"PO-1006\",\"supplier\":\"Vantage Tooling Co\",\"quantity\":15,\"unit_price\":8.75,\"total_value\":131.25,\"invoice_date\":\"2026-08-10\"},\n  {\"invoice_number\":\"INV-2007\",\"po_number\":\"PO-1007\",\"supplier\":\"Bridgewater Fasteners\",\"quantity\":1000,\"unit_price\":0.05,\"total_value\":50.00,\"invoice_date\":\"2026-08-11\"},\n  {\"invoice_number\":\"INV-2008\",\"po_number\":\"PO-1080\",\"supplier\":\"Solent Hydraulics\",\"quantity\":40,\"unit_price\":3.30,\"total_value\":132.00,\"invoice_date\":\"2026-08-12\"},\n  {\"invoice_number\":\"INV-2009\",\"po_number\":\"PO-1009\",\"supplier\":\"Northgate Electrical\",\"quantity\":25,\"unit_price\":6.60,\"total_value\":165.00,\"invoice_date\":\"2026-08-13\"},\n  {\"invoice_number\":\"INV-2010\",\"po_number\":\"PO-1010\",\"supplier\":\"Kestrel Marine Supplies\",\"quantity\":65,\"unit_price\":4.75,\"total_value\":308.75,\"invoice_date\":\"2026-08-14\"}\n]"
+        }
+      ]
+    },
+    {
+      "name": "List Goods Receipts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/get",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "List Goods Receipts",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/goods_receipts",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "goods_receipts"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Mon, 31 Aug 2026 09:03:25 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2cb-aLJgiYI/TGv9ApPWpR7C5OQCTU4\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "83"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a33adca5ec3e88ad-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\"grn_number\":\"GRN-3001\",\"po_number\":\"PO-1001\",\"supplier\":\"Acme Components Ltd\",\"quantity_received\":500,\"date_received\":\"2026-08-04\",\"condition\":\"Good\"},\n  {\"grn_number\":\"GRN-3002\",\"po_number\":\"PO-1002\",\"supplier\":\"Bridgeway Fasteners\",\"quantity_received\":200,\"date_received\":\"2026-08-05\",\"condition\":\"Good\"},\n  {\"grn_number\":\"GRN-3003\",\"po_number\":\"PO-1003\",\"supplier\":\"Solent Hydraulics\",\"quantity_received\":45,\"date_received\":\"2026-08-06\",\"condition\":\"Good\"},\n  {\"grn_number\":\"GRN-3004\",\"po_number\":\"PO-1040\",\"supplier\":\"Northgate Electrical\",\"quantity_received\":300,\"date_received\":\"2026-08-07\",\"condition\":\"Good\"},\n  {\"grn_number\":\"GRN-3005\",\"po_number\":\"PO-1005\",\"supplier\":\"Kestrel Marine Supplies\",\"quantity_received\":20,\"date_received\":\"2026-08-08\",\"condition\":\"Good\"},\n  {\"grn_number\":\"GRN-3006\",\"po_number\":\"PO-1006\",\"supplier\":\"Vantage Tooling Co\",\"quantity_received\":15,\"date_received\":\"2026-08-09\",\"condition\":\"Damaged\"},\n  {\"grn_number\":\"GRN-3007\",\"po_number\":\"PO-1007\",\"supplier\":\"Bridgeway Fasteners\",\"quantity_received\":1000,\"date_received\":\"2026-08-10\",\"condition\":\"Good\"},\n  {\"grn_number\":\"GRN-3008\",\"po_number\":\"PO-1008\",\"supplier\":\"Solent Hydraulics\",\"quantity_received\":40,\"date_received\":\"2026-08-11\",\"condition\":\"Good\"},\n  {\"grn_number\":\"GRN-3009\",\"po_number\":\"PO-1009\",\"supplier\":\"Northgate Electrical\",\"quantity_received\":25,\"date_received\":\"2026-08-12\",\"condition\":\"Good\"},\n  {\"grn_number\":\"GRN-3010\",\"po_number\":\"PO-1010\",\"supplier\":\"Kestrel Marine Supplies\",\"quantity_received\":60,\"date_received\":\"2026-08-13\",\"condition\":\"Good\"}\n]"
+        }
+      ]
+    },
+    {
+      "name": "Match Results",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/post",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Match Results",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/match_results",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "match_results"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Mon, 31 Aug 2026 09:34:05 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"308-/lYyQlJHj3Pw7A8l0stgM934isA\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "5"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a33b09916b04d8e0-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"total\": 10,\n  \"matched\": 3,\n  \"exceptions\": 7,\n  \"status\": \"recorded\",\n  \"recorded_at\": \"2026-08-31T09:15:00Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get Most Recent PO",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/get",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get Most Recent PO",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/purchase_orders/latest",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders",
+                "latest"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Tue, 01 Sep 2026 09:29:50 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2c9-Yp+BKY7w6YLBPHgahdKQiMmirRE\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "5"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a34340bb4f9bef23-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 10010,\n    \"po-number\": \"PO-1010\",\n    \"status\": \"issued\",\n    \"supplier\": { \"id\": 501, \"name\": \"Kestrel Marine Supplies\" },\n    \"total\": \"285.00\",\n    \"created-at\": \"2026-08-10T09:15:00Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Get Current Supplier Items",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/get",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get Current Supplier Items",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/supplier_items/current",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "supplier_items",
+                "current"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Wed, 02 Sep 2026 11:16:14 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2c9-TF49O5Ld1w9A7ITW7jJDKNsJEIk\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "4"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a34c19f55961b461-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\"id\":20001,\"supplier-part-num\":\"SPN-1001\",\"item-description\":\"M6 steel bolts\",\"supplier\":{\"id\":101,\"name\":\"Acme Components Ltd\"},\"price\":\"0.12\",\"currency\":\"GBP\",\"uom-code\":\"EA\",\"updated-at\":\"2026-08-20T10:00:00Z\"},\n  {\"id\":20002,\"supplier-part-num\":\"SPN-1002\",\"item-description\":\"Gasket seals\",\"supplier\":{\"id\":102,\"name\":\"Bridgeway Fasteners\"},\"price\":\"0.95\",\"currency\":\"GBP\",\"uom-code\":\"EA\",\"updated-at\":\"2026-08-22T10:00:00Z\"},\n  {\"id\":20003,\"supplier-part-num\":\"SPN-1003\",\"item-description\":\"Hydraulic hose 10m\",\"supplier\":{\"id\":103,\"name\":\"Solent Hydraulics\"},\"price\":\"3.95\",\"currency\":\"GBP\",\"uom-code\":\"EA\",\"updated-at\":\"2026-08-21T10:00:00Z\"},\n  {\"id\":20004,\"supplier-part-num\":\"SPN-1004\",\"item-description\":\"Cable ties 100pk\",\"supplier\":{\"id\":104,\"name\":\"Northgate Electrical\"},\"price\":\"1.10\",\"currency\":\"GBP\",\"uom-code\":\"PK\",\"updated-at\":\"2026-08-18T10:00:00Z\"},\n  {\"id\":20005,\"supplier-part-num\":\"SPN-1005\",\"item-description\":\"Anchor chain 5m\",\"supplier\":{\"id\":105,\"name\":\"Kestrel Marine Supplies\"},\"price\":\"13.75\",\"currency\":\"GBP\",\"uom-code\":\"EA\",\"updated-at\":\"2026-08-23T10:00:00Z\"},\n  {\"id\":20006,\"supplier-part-num\":\"SPN-1006\",\"item-description\":\"Drill bits set\",\"supplier\":{\"id\":106,\"name\":\"Vantage Tooling Co\"},\"price\":\"8.75\",\"currency\":\"GBP\",\"uom-code\":\"EA\",\"updated-at\":\"2026-08-18T10:00:00Z\"},\n  {\"id\":20007,\"supplier-part-num\":\"SPN-1007\",\"item-description\":\"Wing nuts M8\",\"supplier\":{\"id\":102,\"name\":\"Bridgeway Fasteners\"},\"price\":\"0.065\",\"currency\":\"GBP\",\"uom-code\":\"EA\",\"updated-at\":\"2026-08-24T10:00:00Z\"},\n  {\"id\":20008,\"supplier-part-num\":\"SPN-1008\",\"item-description\":\"O-ring kit\",\"supplier\":{\"id\":103,\"name\":\"Solent Hydraulics\"},\"price\":\"3.30\",\"currency\":\"GBP\",\"uom-code\":\"EA\",\"updated-at\":\"2026-08-18T10:00:00Z\"},\n  {\"id\":20010,\"supplier-part-num\":\"SPN-1010\",\"item-description\":\"Deck cleat 150mm\",\"supplier\":{\"id\":105,\"name\":\"Kestrel Marine Supplies\"},\"price\":\"4.75\",\"currency\":\"GBP\",\"uom-code\":\"EA\",\"updated-at\":\"2026-08-18T10:00:00Z\"},\n  {\"id\":20011,\"supplier-part-num\":\"SPN-1011\",\"item-description\":\"Safety goggles pack\",\"supplier\":{\"id\":106,\"name\":\"Vantage Tooling Co\"},\"price\":\"2.40\",\"currency\":\"GBP\",\"uom-code\":\"PK\",\"updated-at\":\"2026-08-25T10:00:00Z\"}\n]"
+        }
+      ]
+    },
+    {
+      "name": "Updated Purchase Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/get",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "get"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Updated Purchase Orders",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/purchase_orders/updated",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "purchase_orders",
+                "updated"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 06 Sep 2026 15:04:24 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "transfer-encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2cb-eFvvQWS+BaV26l9e+V1yIkX+JGo\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "4"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a36e5db22af3d06b-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\n    \"id\": 10003,\n    \"po-number\": \"PO-1003\",\n    \"status\": \"issued\",\n    \"total\": \"197.50\",\n    \"supplier\": {\n      \"id\": 103,\n      \"name\": \"Solent Hydraulics\"\n    },\n    \"updated-at\": \"2026-08-29T14:22:00Z\"\n  },\n  {\n    \"id\": 10007,\n    \"po-number\": \"PO-1007\",\n    \"status\": \"issued\",\n    \"total\": \"65.00\",\n    \"supplier\": {\n      \"id\": 102,\n      \"name\": \"Bridgeway Fasteners\"\n    },\n    \"updated-at\": \"2026-08-30T09:10:00Z\"\n  },\n  {\n    \"id\": 10012,\n    \"po-number\": \"PO-1012\",\n    \"status\": \"issued\",\n    \"total\": \"420.00\",\n    \"supplier\": {\n      \"id\": 106,\n      \"name\": \"Vantage Tooling Co\"\n    },\n    \"updated-at\": \"2026-08-30T10:05:00Z\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "{{mock_url}}/api/purchase_orders",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{mock_url}}/api/purchase_orders",
+          "host": [
+            "{{mock_url}}"
+          ],
+          "path": [
+            "api",
+            "purchase_orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "{{mock_url}}/api/supplier_items/current",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mock_url}}/api/supplier_items/current",
+          "host": [
+            "{{mock_url}}"
+          ],
+          "path": [
+            "api",
+            "supplier_items",
+            "current"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "{{mock_url}}/api/purchase_orders/latest",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mock_url}}/api/purchase_orders/latest",
+          "host": [
+            "{{mock_url}}"
+          ],
+          "path": [
+            "api",
+            "purchase_orders",
+            "latest"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "{{mock_url}}/api/purchase_orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mock_url}}/api/purchase_orders",
+          "host": [
+            "{{mock_url}}"
+          ],
+          "path": [
+            "api",
+            "purchase_orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "{{mock_url}}/api/purchase_orders/updated",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{mock_url}}/api/purchase_orders/updated",
+          "host": [
+            "{{mock_url}}"
+          ],
+          "path": [
+            "api",
+            "purchase_orders",
+            "updated"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Contacts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://postman-echo.com/contracts",
+          "protocol": "https",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "contracts"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get Contacts",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{mock_url}}/api/contracts",
+              "host": [
+                "{{mock_url}}"
+              ],
+              "path": [
+                "api",
+                "contracts"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": ":status",
+              "value": "200"
+            },
+            {
+              "key": "date",
+              "value": "Sat, 28 Nov 2026 14:37:41 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2cc-UR6rspKc6aOmTIP08DdNnKn13vc\""
+            },
+            {
+              "key": "vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "x-envoy-upstream-service-time",
+              "value": "5"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "content-encoding",
+              "value": "gzip"
+            },
+            {
+              "key": "server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "cf-ray",
+              "value": "a61a1cad7f770beb-LHR"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n  {\"id\":7001,\"number\":\"CON-5001\",\"name\":\"Acme Components Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":101,\"name\":\"Acme Components Ltd\"},\"start-date\":\"2025-10-01T00:00:00Z\",\"end-date\":\"2026-09-30T00:00:00Z\",\"auto-renew\":\"true\",\"notice-days\":\"60\",\"payment-term\":{\"code\":\"2/10 Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"10\",\"discount-percent\":\"2.0\"},\"rebate-threshold\":\"0\",\"rebate-percent\":\"0.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1001\",\"price\":\"0.12\"}]},\n  {\"id\":7002,\"number\":\"CON-5002\",\"name\":\"Bridgeway Fasteners Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":102,\"name\":\"Bridgeway Fasteners\"},\"start-date\":\"2026-01-01T00:00:00Z\",\"end-date\":\"2027-12-31T00:00:00Z\",\"auto-renew\":\"false\",\"notice-days\":\"90\",\"payment-term\":{\"code\":\"Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"0\",\"discount-percent\":\"0.0\"},\"rebate-threshold\":\"0\",\"rebate-percent\":\"0.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1002\",\"price\":\"0.85\"},{\"supplier-part-num\":\"SPN-1007\",\"price\":\"0.05\"}]},\n  {\"id\":7003,\"number\":\"CON-5003\",\"name\":\"Solent Hydraulics Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":103,\"name\":\"Solent Hydraulics\"},\"start-date\":\"2025-11-15T00:00:00Z\",\"end-date\":\"2026-11-14T00:00:00Z\",\"auto-renew\":\"true\",\"notice-days\":\"30\",\"payment-term\":{\"code\":\"1.5/15 Net 45\",\"days-to-pay\":\"45\",\"discount-days\":\"15\",\"discount-percent\":\"1.5\"},\"rebate-threshold\":\"0\",\"rebate-percent\":\"0.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1003\",\"price\":\"4.20\"},{\"supplier-part-num\":\"SPN-1008\",\"price\":\"3.30\"}]},\n  {\"id\":7004,\"number\":\"CON-5004\",\"name\":\"Northgate Electrical Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":104,\"name\":\"Northgate Electrical\"},\"start-date\":\"2026-03-01T00:00:00Z\",\"end-date\":\"2028-02-28T00:00:00Z\",\"auto-renew\":\"false\",\"notice-days\":\"60\",\"payment-term\":{\"code\":\"Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"0\",\"discount-percent\":\"0.0\"},\"rebate-threshold\":\"500\",\"rebate-percent\":\"3.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1004\",\"price\":\"1.10\"},{\"supplier-part-num\":\"SPN-1009\",\"price\":\"6.60\"}]},\n  {\"id\":7005,\"number\":\"CON-5005\",\"name\":\"Kestrel Marine Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":105,\"name\":\"Kestrel Marine Supplies\"},\"start-date\":\"2026-01-01T00:00:00Z\",\"end-date\":\"2026-12-31T00:00:00Z\",\"auto-renew\":\"true\",\"notice-days\":\"120\",\"payment-term\":{\"code\":\"2/10 Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"10\",\"discount-percent\":\"2.0\"},\"rebate-threshold\":\"500\",\"rebate-percent\":\"4.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1005\",\"price\":\"12.50\"},{\"supplier-part-num\":\"SPN-1010\",\"price\":\"4.75\"}]},\n  {\"id\":7006,\"number\":\"CON-5006\",\"name\":\"Vantage Tooling Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":106,\"name\":\"Vantage Tooling Co\"},\"start-date\":\"2026-02-01T00:00:00Z\",\"end-date\":\"2027-01-31T00:00:00Z\",\"auto-renew\":\"false\",\"notice-days\":\"30\",\"payment-term\":{\"code\":\"Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"0\",\"discount-percent\":\"0.0\"},\"rebate-threshold\":\"0\",\"rebate-percent\":\"0.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1006\",\"price\":\"8.75\"},{\"supplier-part-num\":\"SPN-1011\",\"price\":\"2.40\"}]}\n]"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "mock_url",
+      "value": "https://<your-mock-id>.mock.pstmn.io",
+      "type": "string"
+    }
+  ]
+}
