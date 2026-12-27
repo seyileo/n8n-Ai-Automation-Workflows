@@ -1,0 +1,402 @@
+{
+  "name": "PO Delta Sync (Sanitised)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4ce200cb-5e93-4599-816d-8c2229bdbe21",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "<__PLACEHOLDER_VALUE__OAuth token endpoint URL__>",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "name": "client_id",
+              "value": "<__PLACEHOLDER_VALUE__OAuth client ID__>"
+            },
+            {
+              "name": "client_secret",
+              "value": "<__PLACEHOLDER_VALUE__OAuth client secret__>"
+            },
+            {
+              "name": "scope",
+              "value": "core.purchase_order.write"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a89e01b0-4c13-4754-82e2-ca4898b10d54",
+      "name": "Get Access Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "<__PLACEHOLDER_VALUE__Google Sheet ID__>"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<__PLACEHOLDER_VALUE__Sync state tab name__>"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "sync_key",
+              "lookupValue": "purchase_orders_updated"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fcb2a0fa-75e8-48bd-98b4-7a910cd0aa20",
+      "name": "Get Last Sync Time",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        448,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const syncRow = $input.first().json;\n\n// If this is genuinely the first time this workflow has ever run,\n// there'll be no prior checkpoint — fall back to a safe default\n// rather than letting the workflow break.\nconst lastChecked = syncRow.last_checked_at || '1970-01-01T00:00:00Z';\nconst syncStartedAt = new Date().toISOString();\n\nreturn [{\n  json: {\n    last_checked_at: lastChecked,\n    sync_started_at: syncStartedAt\n  }\n}];"
+      },
+      "id": "74e03ea3-9365-4708-94ee-18e3cb78023b",
+      "name": "Determine Sync Window",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "<__PLACEHOLDER_VALUE__Google Sheet ID__>"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<__PLACEHOLDER_VALUE__Sync state tab name__>"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sync_key": "purchase_orders_updated",
+            "last_checked_at": "={{ $('Determine Sync Window').item.json.sync_started_at }}"
+          },
+          "matchingColumns": [
+            "sync_key"
+          ],
+          "schema": [
+            {
+              "id": "sync_key",
+              "displayName": "sync_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "last_checked_at",
+              "displayName": "last_checked_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "9bea2e8a-7d67-41e1-804a-dd881ab8b48c",
+      "name": "Update Sync State",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "<__PLACEHOLDER_VALUE__Updated purchase orders endpoint URL__>",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "updated-at[gt]",
+              "value": "={{ $json.last_checked_at }}"
+            },
+            {
+              "name": "order_by",
+              "value": "updated-at"
+            },
+            {
+              "name": "dir",
+              "value": "desc"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $node[\"Get Access Token\"].json[\"access_token\"] }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4b2f35ab-9338-4ce8-aa9b-f64dd37c4034",
+      "name": "Get Updated Purchase Orders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        896,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst loggedAt = new Date().toISOString();\n\nreturn items.map(item => {\n  const po = item.json;\n  return {\n    json: {\n      po_number: po['po-number'],\n      status: po.status,\n      total: Number(po.total),\n      supplier_name: po.supplier.name,\n      updated_at: po['updated-at'],\n      logged_at: loggedAt\n    }\n  };\n});"
+      },
+      "id": "3610dcdd-ea3b-41d5-b6df-ee72cd1c209e",
+      "name": "Format Change Log Entries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "<__PLACEHOLDER_VALUE__Google Sheet ID__>"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<__PLACEHOLDER_VALUE__Change log tab name__>"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "po_number",
+              "displayName": "po_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "supplier_name",
+              "displayName": "supplier_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "logged_at",
+              "displayName": "logged_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "e9ef5251-04ba-4aaa-8dca-2de589bfdd24",
+      "name": "Log PO Changes",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1344,
+        192
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Access Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Access Token": {
+      "main": [
+        [
+          {
+            "node": "Get Last Sync Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Last Sync Time": {
+      "main": [
+        [
+          {
+            "node": "Determine Sync Window",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Determine Sync Window": {
+      "main": [
+        [
+          {
+            "node": "Update Sync State",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Updated Purchase Orders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Updated Purchase Orders": {
+      "main": [
+        [
+          {
+            "node": "Format Change Log Entries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Change Log Entries": {
+      "main": [
+        [
+          {
+            "node": "Log PO Changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "63d90d3a-a6ab-4675-a046-af526c4ae51a",
+  "meta": {
+    "instanceId": "87246dded344e19d5e892e160eebc02819e06f01071a12919827e31b9d04352b"
+  },
+  "nodeGroups": [],
+  "id": "7rD8kXkH3lvwqStK",
+  "tags": []
+}
