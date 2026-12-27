@@ -1,0 +1,432 @@
+{
+  "name": "3-Way Match via API (Sanitised)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "22c4a925-c7d2-4eae-afdf-c10a952e6ef9",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "<__PLACEHOLDER_VALUE__OAuth token endpoint URL__>",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "grant_type",
+              "value": "client_credentials"
+            },
+            {
+              "name": "client_id",
+              "value": "<__PLACEHOLDER_VALUE__OAuth client ID__>"
+            },
+            {
+              "name": "client_secret",
+              "value": "<__PLACEHOLDER_VALUE__OAuth client secret__>"
+            },
+            {
+              "name": "scope",
+              "value": "core.purchase_order.write"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8b2a91d0-13b4-445b-a9b0-3fd041f76892",
+      "name": "Get Access Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "url": "<__PLACEHOLDER_VALUE__Purchase orders endpoint URL__>",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $node[\"Get Access Token\"].json[\"access_token\"] }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e59ba7d6-e684-4ff0-99b0-52a31a3fe3d0",
+      "name": "List Purchase Orders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "<__PLACEHOLDER_VALUE__Invoices endpoint URL__>",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $node[\"Get Access Token\"].json[\"access_token\"] }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dc7441e6-8b44-495a-b195-7e7caa7e5b34",
+      "name": "List Invoices",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "url": "<__PLACEHOLDER_VALUE__Goods receipts endpoint URL__>",
+        "options": {}
+      },
+      "id": "4358e89e-f7c9-48a8-8f31-645a1882c6e1",
+      "name": "List Goods Receipts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "<__PLACEHOLDER_VALUE__Match results endpoint URL__>",
+        "options": {}
+      },
+      "id": "031396e7-0e46-416a-9a25-db2f159e4c38",
+      "name": "Match Results Summary",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        0,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "<__PLACEHOLDER_VALUE__Google Sheet ID__>"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<__PLACEHOLDER_VALUE__Summary tab name__>"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "matched",
+              "displayName": "matched",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "exceptions",
+              "displayName": "exceptions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "recorded_at",
+              "displayName": "recorded_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "7d252ce8-9266-4939-a54f-cd8b3bb84218",
+      "name": "Append row in sheet1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        608
+      ]
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "d4210e4f-6b7e-4f64-b355-b4af25d130c4",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        672,
+        176
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const poRows = $('List Purchase Orders').all();\nconst invoiceRows = $('List Invoices').all();\nconst grnRows = $('List Goods Receipts').all();\n\nconst PRICE_TOLERANCE = 0.01;\n\nconst results = [];\nfor (const poItem of poRows) {\n  const po = poItem.json;\n  const invoice = invoiceRows.find(i => i.json.po_number === po.po_number)?.json;\n  const grn = grnRows.find(g => g.json.po_number === po.po_number)?.json;\n  let status = 'Matched';\n  const notes = [];\n  if (!invoice) {\n    status = 'Exception';\n    notes.push('No invoice found for this PO');\n  }\n  if (!grn) {\n    status = 'Exception';\n    notes.push('No GRN found for this PO');\n  }\n  if (invoice && Number(invoice.quantity) !== Number(po.quantity)) {\n    status = 'Exception';\n    notes.push(`Invoice quantity (${invoice.quantity}) does not match PO quantity (${po.quantity})`);\n  }\n  if (invoice && Math.abs(Number(invoice.unit_price) - Number(po.unit_price)) > PRICE_TOLERANCE) {\n    status = 'Exception';\n    notes.push(`Invoice price (${invoice.unit_price}) does not match PO price (${po.unit_price}) within tolerance of ${PRICE_TOLERANCE}`);\n  }\n  if (invoice && invoice.supplier !== po.supplier) {\n    status = 'Exception';\n    notes.push(`Invoice supplier (\"${invoice.supplier}\") does not match PO supplier (\"${po.supplier}\")`);\n  }\n  if (grn && Number(grn.quantity_received) !== Number(po.quantity)) {\n    status = 'Exception';\n    notes.push(`Quantity received (${grn.quantity_received}) does not match PO quantity (${po.quantity})`);\n  }\n  if (grn && grn.condition !== 'Good') {\n    status = 'Exception';\n    notes.push(`Goods received in \"${grn.condition}\" condition`);\n  }\n  results.push({\n    json: {\n      po_number: po.po_number,\n      match_status: status,\n      discrepancy_notes: notes.join('; ') || 'All fields match',\n      checked_date: new Date().toISOString().split('T')[0]\n    }\n  });\n}\nreturn results;"
+      },
+      "id": "08ccd08c-e4c2-4558-9025-d6834df2f762",
+      "name": "Compare 3-Way Match",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "<__PLACEHOLDER_VALUE__Google Sheet ID__>"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<__PLACEHOLDER_VALUE__Results tab name__>"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "po_number",
+              "displayName": "po_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "match_status",
+              "displayName": "match_status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "discrepancy_notes",
+              "displayName": "discrepancy_notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "checked_date",
+              "displayName": "checked_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "080bad0b-4320-460e-b6dc-8a2d577c95f1",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        192
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Access Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Access Token": {
+      "main": [
+        [
+          {
+            "node": "List Purchase Orders",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "List Invoices",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "List Goods Receipts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Purchase Orders": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Invoices": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "List Goods Receipts": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Match Results Summary": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Compare 3-Way Match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare 3-Way Match": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5e7f7fa1-5acb-4651-aaba-74515d7389f9",
+  "meta": {
+    "instanceId": "87246dded344e19d5e892e160eebc02819e06f01071a12919827e31b9d04352b"
+  },
+  "nodeGroups": [],
+  "id": "Qb9ZBYyIXsxzyA95",
+  "tags": []
+}
