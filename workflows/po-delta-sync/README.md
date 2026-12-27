@@ -18,6 +18,17 @@ It logs each change (PO number, status, total, supplier, timestamps) to a change
 4. Set the sheet ID and the tab names. The sheet needs a sync-state tab with `sync_key` and `last_checked_at` columns, plus a change-log tab.
 5. Before the first run, add one row to the sync-state tab with `sync_key` set to `purchase_orders_updated` and `last_checked_at` left blank.
 
+## Test it with the mock API
+
+The [Coupa-Like Mock API](../../postman/) Postman collection has sample data for this workflow. Create a mock server from it, then use these paths after your mock server URL:
+
+| Workflow step | Path |
+| --- | --- |
+| Get Access Token | `/oauth2/token` |
+| Get Updated Purchase Orders | `/api/purchase_orders/updated` |
+
+With the sample data, expect 3 changes to be logged: PO-1003, PO-1007 and PO-1012. The mock always returns the same saved response, so it ignores the date filter and sort order, and every run logs the same 3 changes again.
+
 ## Known issues and fixes
 
 These issues are present in the workflow file as supplied. The fixes are suggestions and have not been applied.
