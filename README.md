@@ -10,6 +10,7 @@ All workflows are sanitised: credentials, endpoint URLs and sheet IDs have been 
 | --- | --- | --- |
 | [Contract PDF Extraction Check](workflows/contract-pdf-extraction-check/) | Extracts terms from supplier contract PDFs with Gemini and checks invoices against them for overcharges, missed discounts, rebates and renewal deadlines. | Google Gemini, Google Sheets |
 | [3-Way Match via API](workflows/3-way-match-via-api/) | Pulls POs, invoices and goods receipts from an API, runs a 3-way match, and logs matches and exceptions to Google Sheets. | REST API (OAuth2), Google Sheets |
+| [PO Delta Sync](workflows/po-delta-sync/) | Fetches only the purchase orders changed since the last run, logs them to Google Sheets and updates a sync checkpoint. | REST API (OAuth2), Google Sheets |
 
 ## How to use a workflow
 
