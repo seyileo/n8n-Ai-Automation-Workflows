@@ -8,6 +8,7 @@ A Postman collection with sample procurement data, for testing the API workflows
 
 1. Import the collection into Postman.
 2. Create a mock server from the collection. Postman gives you a mock server URL.
+   To send requests from Postman itself, set the collection's `mock_url` variable to that URL.
 3. In n8n, set each endpoint URL to your mock server URL plus the path below. For example: `https://<your-mock-id>.mock.pstmn.io/api/invoices`.
 4. Enter any text for the OAuth client ID and secret. The saved token response is a dummy value.
 

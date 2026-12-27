@@ -30,13 +30,9 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/oauth2/token",
-              "protocol": "https",
+              "raw": "{{mock_url}}/oauth2/token",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "oauth2",
@@ -71,10 +67,6 @@
             {
               "key": "vary",
               "value": "Accept-Encoding"
-            },
-            {
-              "key": "Set-Cookie",
-              "value": "sails.sid=s%3AP2STGSnRg9LMBBS3-eFoJtrHI-vkb2xv.qWvPRCP60ymgZws1A3p3AmJ5vLNkTKdFTo6nx4u3KDs; Path=/; HttpOnly"
             },
             {
               "key": "x-envoy-upstream-service-time",
@@ -126,13 +118,9 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/purchase_orders",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -177,18 +165,6 @@
               "value": "DYNAMIC"
             },
             {
-              "key": "Set-Cookie",
-              "value": "sails.sid=s%3A-N8mTWcRn9bw2OjGgY2F18xEpRun4Y14.nd7Z24KG53kVfLtaN8QVP5rAr2utb8AIVnSJdf2%2BhBA; Path=/; HttpOnly"
-            },
-            {
-              "key": "set-cookie",
-              "value": "__cf_bm=X6fPydjwnNqsqLHuwkSZxhdCAnfXtrjiTn6GAOgkhDU-1787473540.975409-1.0.1.1-5Xp8Q.AUhQhX.SusTu6_nnEOP5pzRN9GtT3hLN9JlQZWiSltaM9WJo95GaSQHw.1wdt5Oo.ASfU2ugjVeBocgSJJTYmT_2lcU7iemOEB75yJr0gBtAX1EzBJUCMRZCXz; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com; Expires=Sun, 23 Aug 2026 08:55:41 GMT"
-            },
-            {
-              "key": "set-cookie",
-              "value": "_cfuvid=4GVTfhqFwBCBwkgTXSwRCC.TxXae0JfyH2ols0TMbjA-1787473540.975409-1.0.1.1-0JbaHpsHlA13e6ejYq8eCVB2Dqv86Dpz01_FCK_JVRU; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com"
-            },
-            {
               "key": "Content-Encoding",
               "value": "gzip"
             },
@@ -230,13 +206,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/purchase_orders",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -281,18 +253,6 @@
               "value": "DYNAMIC"
             },
             {
-              "key": "set-cookie",
-              "value": "sails.sid=s%3AiDgpDxG-PULcj6mGvva86DWhidrtaUeY.Co%2BE8V3E9BivTWHzAJvw%2BieZc5ETwfCHG9au3Fr5W%2FE; Path=/; HttpOnly"
-            },
-            {
-              "key": "set-cookie",
-              "value": "__cf_bm=jmD5dog6i4.LVVAvmPRIgqbYXdIR8EuHvM8x9iJ8mns-1788166792.8507748-1.0.1.1-Sj1zeUDjzj0Nj943kuxYSA7X4w4aOZ9hHsdFKzvs8eMI6YFkYxfBSLZ1lSTy3E9JpXMywjNdY3l6NDzVroF4nm8GMQj.81OKV2pwHCc6wOqpY5hl.coGPWLS5k2hMEnm; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com; Expires=Mon, 31 Aug 2026 09:29:52 GMT"
-            },
-            {
-              "key": "set-cookie",
-              "value": "_cfuvid=mklosStzs3U3N7hxdZcoAVpX1hdmEWZmbAAkXDqEIyE-1788166792.8507748-1.0.1.1-kX5YtxD6IIEw8HgBqrDnM5E4LXpmtd72KgvedgNsVx4; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com"
-            },
-            {
               "key": "content-encoding",
               "value": "gzip"
             },
@@ -334,13 +294,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/invoices",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/invoices",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -375,10 +331,6 @@
             {
               "key": "vary",
               "value": "Accept-Encoding"
-            },
-            {
-              "key": "set-cookie",
-              "value": "sails.sid=s%3Ad9vaGlFgcluOxD9hrNk33Z9JgUIq-Wld.1%2FMpId0eX7iDxIVq4RF%2BF3HMyswxz1EuZPl4OxFPCQo; Path=/; HttpOnly"
             },
             {
               "key": "x-envoy-upstream-service-time",
@@ -430,13 +382,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/goods_receipts",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/goods_receipts",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -471,10 +419,6 @@
             {
               "key": "vary",
               "value": "Accept-Encoding"
-            },
-            {
-              "key": "set-cookie",
-              "value": "sails.sid=s%3AH72SerGzb5m1rx7H9o5BJHRBxM8f49ab.hHa2Tjp95OWZkJywdhMtpwd9zU4Mz9myuOIUovGE9l4; Path=/; HttpOnly"
             },
             {
               "key": "x-envoy-upstream-service-time",
@@ -526,13 +470,9 @@
             "method": "POST",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/match_results",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/match_results",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -567,14 +507,6 @@
             {
               "key": "vary",
               "value": "Accept-Encoding"
-            },
-            {
-              "key": "set-cookie",
-              "value": "sails.sid=s%3AKgwQds_360bsFp93JcWKFlEttjV7bjBa.2Y75PHj4vF6KphU7J6Sr9nqVDZJf%2B7SUfbHeAabKhms; Path=/; HttpOnly"
-            },
-            {
-              "key": "set-cookie",
-              "value": "__cf_bm=aRKAmM8Kh36lszlvLiIC74RmvDWoEkDC7HKADmEtzME-1788168845.0298278-1.0.1.1-x1GnnN53v0AI5XX1bzTxeZl0u2UEjdBZZOBbIdnFVGEeCvxE_1fxsHDOIUMC7VOVSYqvLFStSlqtDWwwd1j8rzBFZyh_0wShYbeY4D45A4v3w1LEJeQiRIlxtBlALxBJ; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com; Expires=Mon, 31 Aug 2026 10:04:05 GMT"
             },
             {
               "key": "x-envoy-upstream-service-time",
@@ -626,13 +558,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders/latest",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/purchase_orders/latest",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -678,18 +606,6 @@
               "value": "DYNAMIC"
             },
             {
-              "key": "set-cookie",
-              "value": "sails.sid=s%3AQSAbz_RodEENnLKP4JEn0SGENSAa1Vk0.3gzIB8%2FJh9JV21SCefB9AJtQOZF5WoH1v12DGzwwv7s; Path=/; HttpOnly"
-            },
-            {
-              "key": "set-cookie",
-              "value": "__cf_bm=lFXTxvzoetODhYI6JCFQmjIJ5yacFZUqVqypM5kZEG8-1788254990.6092072-1.0.1.1-1W0gq7hREc0ooWkoDYUU27015JkVOXeZOPblyyo6gF0HxbVxu7tkZn6f_tTrSwFz8MTF99Lfhe4R4Oa._48jrCLoYINHIDmudslRAIorkobvh38fjCPrIThbxFCZN_cU; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com; Expires=Tue, 01 Sep 2026 09:59:50 GMT"
-            },
-            {
-              "key": "set-cookie",
-              "value": "_cfuvid=vNAkdpXFQY_KWniUaFgAqatZwegxCyxggcgjmJn.nOg-1788254990.6092072-1.0.1.1-a.XCG8N47SVuQmouvff2hOMY0mYs.05yYQsxX3BaBSs; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com"
-            },
-            {
               "key": "content-encoding",
               "value": "gzip"
             },
@@ -731,13 +647,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/supplier_items/current",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/supplier_items/current",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -783,18 +695,6 @@
               "value": "DYNAMIC"
             },
             {
-              "key": "set-cookie",
-              "value": "sails.sid=s%3A0M-n1THEqyajY2yuIqJwWAV-NfcalYQV.rKkc6qMwfDC%2FQIrJDqi1Lv7WR0fdFUwueE5LpBUq%2Fuc; Path=/; HttpOnly"
-            },
-            {
-              "key": "set-cookie",
-              "value": "__cf_bm=6h5MN9RY2PrZL6I97yAIXHMoZ1Km_FQR.ORdbl6ATMg-1788347774.2999554-1.0.1.1-YVhBRgeNlP27dPPmlAvXMe.Ydz7kkQUgrfLcMVX4Nk4Aosv_e4sVVErJgnBvSyHqe98D2n.0fAe2XeOI3cu4v90tbcWvV8krsxERXsRQYnh2aqwNh5GKS1ezKT8U0JuK; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com; Expires=Wed, 02 Sep 2026 11:46:14 GMT"
-            },
-            {
-              "key": "set-cookie",
-              "value": "_cfuvid=82Nu4UFsRqS94Blzn3ZFHM0ZSHCG2r99XuX9DvQAxMI-1788347774.2999554-1.0.1.1-WJyG8V7CFYkKmQ9qrepo47cwAHhYx93rtVowqyRnyuU; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com"
-            },
-            {
               "key": "content-encoding",
               "value": "gzip"
             },
@@ -836,13 +736,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders/updated",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/purchase_orders/updated",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -888,18 +784,6 @@
               "value": "DYNAMIC"
             },
             {
-              "key": "set-cookie",
-              "value": "sails.sid=s%3AO73WQEDcGMdO_U5Is-ej7IpumclaUXTv.TvDESX68ytxlpIheTQcpi10vG5c%2FVhFIXuy7U8HsRho; Path=/; HttpOnly"
-            },
-            {
-              "key": "set-cookie",
-              "value": "__cf_bm=2V.BLkgdz4GVgiSf1krrhdIV2t8JWdQmSU_HJRKjm2o-1788707064.661956-1.0.1.1-C9Qyyp57J1EYh8f1f9stEcl8gCVJSXUzSvhgmuioIKlKeJG236YXbGSm9Xb_BF2E8UMcReU_tdzmKPYTwcqLeZ73X0j2FJ63J5fa9R1zVek59yhBJQQXaORpyDuO2aMi; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com; Expires=Sun, 06 Sep 2026 15:34:24 GMT"
-            },
-            {
-              "key": "set-cookie",
-              "value": "_cfuvid=1pFA6BEXE.Kpm.MyDQsdmrW15992MvwQXSpkjm73aKY-1788707064.661956-1.0.1.1-8JWJ0.aKu4JV2_JpyAect.EWasmatGzdRV5quYIpko8; HttpOnly; SameSite=None; Secure; Path=/; Domain=postman-echo.com"
-            },
-            {
               "key": "content-encoding",
               "value": "gzip"
             },
@@ -918,18 +802,14 @@
       ]
     },
     {
-      "name": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders",
+      "name": "{{mock_url}}/api/purchase_orders",
       "request": {
         "method": "POST",
         "header": [],
         "url": {
-          "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders",
-          "protocol": "https",
+          "raw": "{{mock_url}}/api/purchase_orders",
           "host": [
-            "dd1b9952-4981-411d-86ac-731e664ff904",
-            "mock",
-            "pstmn",
-            "io"
+            "{{mock_url}}"
           ],
           "path": [
             "api",
@@ -940,18 +820,14 @@
       "response": []
     },
     {
-      "name": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/supplier_items/current",
+      "name": "{{mock_url}}/api/supplier_items/current",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/supplier_items/current",
-          "protocol": "https",
+          "raw": "{{mock_url}}/api/supplier_items/current",
           "host": [
-            "dd1b9952-4981-411d-86ac-731e664ff904",
-            "mock",
-            "pstmn",
-            "io"
+            "{{mock_url}}"
           ],
           "path": [
             "api",
@@ -963,18 +839,14 @@
       "response": []
     },
     {
-      "name": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders/latest",
+      "name": "{{mock_url}}/api/purchase_orders/latest",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders/latest",
-          "protocol": "https",
+          "raw": "{{mock_url}}/api/purchase_orders/latest",
           "host": [
-            "dd1b9952-4981-411d-86ac-731e664ff904",
-            "mock",
-            "pstmn",
-            "io"
+            "{{mock_url}}"
           ],
           "path": [
             "api",
@@ -986,18 +858,14 @@
       "response": []
     },
     {
-      "name": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders",
+      "name": "{{mock_url}}/api/purchase_orders",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders",
-          "protocol": "https",
+          "raw": "{{mock_url}}/api/purchase_orders",
           "host": [
-            "dd1b9952-4981-411d-86ac-731e664ff904",
-            "mock",
-            "pstmn",
-            "io"
+            "{{mock_url}}"
           ],
           "path": [
             "api",
@@ -1008,18 +876,14 @@
       "response": []
     },
     {
-      "name": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders/updated",
+      "name": "{{mock_url}}/api/purchase_orders/updated",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/purchase_orders/updated",
-          "protocol": "https",
+          "raw": "{{mock_url}}/api/purchase_orders/updated",
           "host": [
-            "dd1b9952-4981-411d-86ac-731e664ff904",
-            "mock",
-            "pstmn",
-            "io"
+            "{{mock_url}}"
           ],
           "path": [
             "api",
@@ -1054,13 +918,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "https://dd1b9952-4981-411d-86ac-731e664ff904.mock.pstmn.io/api/contracts",
-              "protocol": "https",
+              "raw": "{{mock_url}}/api/contracts",
               "host": [
-                "dd1b9952-4981-411d-86ac-731e664ff904",
-                "mock",
-                "pstmn",
-                "io"
+                "{{mock_url}}"
               ],
               "path": [
                 "api",
@@ -1093,10 +953,6 @@
               "value": "Accept-Encoding"
             },
             {
-              "key": "set-cookie",
-              "value": "sails.sid=s%3AB_u_eR4gi2gtxlNDpt19DMk6DHpUsxUo.wlZq6TUFFiz%2FpUxC%2F%2BO95B3%2FpAXdzUxtzLJFBypNBD4; Path=/; HttpOnly"
-            },
-            {
               "key": "x-envoy-upstream-service-time",
               "value": "5"
             },
@@ -1121,6 +977,13 @@
           "body": "[\n  {\"id\":7001,\"number\":\"CON-5001\",\"name\":\"Acme Components Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":101,\"name\":\"Acme Components Ltd\"},\"start-date\":\"2025-10-01T00:00:00Z\",\"end-date\":\"2026-09-30T00:00:00Z\",\"auto-renew\":\"true\",\"notice-days\":\"60\",\"payment-term\":{\"code\":\"2/10 Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"10\",\"discount-percent\":\"2.0\"},\"rebate-threshold\":\"0\",\"rebate-percent\":\"0.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1001\",\"price\":\"0.12\"}]},\n  {\"id\":7002,\"number\":\"CON-5002\",\"name\":\"Bridgeway Fasteners Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":102,\"name\":\"Bridgeway Fasteners\"},\"start-date\":\"2026-01-01T00:00:00Z\",\"end-date\":\"2027-12-31T00:00:00Z\",\"auto-renew\":\"false\",\"notice-days\":\"90\",\"payment-term\":{\"code\":\"Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"0\",\"discount-percent\":\"0.0\"},\"rebate-threshold\":\"0\",\"rebate-percent\":\"0.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1002\",\"price\":\"0.85\"},{\"supplier-part-num\":\"SPN-1007\",\"price\":\"0.05\"}]},\n  {\"id\":7003,\"number\":\"CON-5003\",\"name\":\"Solent Hydraulics Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":103,\"name\":\"Solent Hydraulics\"},\"start-date\":\"2025-11-15T00:00:00Z\",\"end-date\":\"2026-11-14T00:00:00Z\",\"auto-renew\":\"true\",\"notice-days\":\"30\",\"payment-term\":{\"code\":\"1.5/15 Net 45\",\"days-to-pay\":\"45\",\"discount-days\":\"15\",\"discount-percent\":\"1.5\"},\"rebate-threshold\":\"0\",\"rebate-percent\":\"0.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1003\",\"price\":\"4.20\"},{\"supplier-part-num\":\"SPN-1008\",\"price\":\"3.30\"}]},\n  {\"id\":7004,\"number\":\"CON-5004\",\"name\":\"Northgate Electrical Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":104,\"name\":\"Northgate Electrical\"},\"start-date\":\"2026-03-01T00:00:00Z\",\"end-date\":\"2028-02-28T00:00:00Z\",\"auto-renew\":\"false\",\"notice-days\":\"60\",\"payment-term\":{\"code\":\"Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"0\",\"discount-percent\":\"0.0\"},\"rebate-threshold\":\"500\",\"rebate-percent\":\"3.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1004\",\"price\":\"1.10\"},{\"supplier-part-num\":\"SPN-1009\",\"price\":\"6.60\"}]},\n  {\"id\":7005,\"number\":\"CON-5005\",\"name\":\"Kestrel Marine Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":105,\"name\":\"Kestrel Marine Supplies\"},\"start-date\":\"2026-01-01T00:00:00Z\",\"end-date\":\"2026-12-31T00:00:00Z\",\"auto-renew\":\"true\",\"notice-days\":\"120\",\"payment-term\":{\"code\":\"2/10 Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"10\",\"discount-percent\":\"2.0\"},\"rebate-threshold\":\"500\",\"rebate-percent\":\"4.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1005\",\"price\":\"12.50\"},{\"supplier-part-num\":\"SPN-1010\",\"price\":\"4.75\"}]},\n  {\"id\":7006,\"number\":\"CON-5006\",\"name\":\"Vantage Tooling Supply Agreement\",\"status\":\"approved\",\"supplier\":{\"id\":106,\"name\":\"Vantage Tooling Co\"},\"start-date\":\"2026-02-01T00:00:00Z\",\"end-date\":\"2027-01-31T00:00:00Z\",\"auto-renew\":\"false\",\"notice-days\":\"30\",\"payment-term\":{\"code\":\"Net 30\",\"days-to-pay\":\"30\",\"discount-days\":\"0\",\"discount-percent\":\"0.0\"},\"rebate-threshold\":\"0\",\"rebate-percent\":\"0.0\",\"contract-prices\":[{\"supplier-part-num\":\"SPN-1006\",\"price\":\"8.75\"},{\"supplier-part-num\":\"SPN-1011\",\"price\":\"2.40\"}]}\n]"
         }
       ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "mock_url",
+      "value": "https://<your-mock-id>.mock.pstmn.io",
+      "type": "string"
     }
   ]
 }
